@@ -1,0 +1,94 @@
+/* ISPN — registration page.
+   Copyright (c) Ayush Patel. All rights reserved. */
+
+.join-layout { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 28px; align-items: start; }
+.join-main { display: grid; gap: 20px; min-width: 0; }
+.join-form { display: grid; gap: 20px; }
+.join-aside { display: grid; gap: 20px; position: sticky; top: calc(var(--header-h) + 20px); }
+@media (max-width: 1000px) {
+  .join-layout { grid-template-columns: 1fr; }
+  .join-aside { position: static; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 680px) { .join-aside { grid-template-columns: 1fr; } }
+
+/* Steps */
+.step { margin: 0; min-width: 0; }
+.step legend {
+  float: left; width: 100%; padding: 0; margin-bottom: 20px;
+  display: flex; align-items: center; gap: 12px;
+  font-family: var(--font-display); font-size: 1.24rem; font-weight: 600; color: var(--ink); letter-spacing: -0.01em;
+}
+.step legend + * { clear: both; }
+.step-no {
+  display: grid; place-items: center; width: 32px; height: 32px; flex: none; border-radius: 50%;
+  background: var(--ink); color: var(--white); font-size: 0.92rem; font-weight: 700;
+}
+.step-note { margin-bottom: 20px; font-size: 0.9rem; color: var(--slate-600); }
+.step-note .ico { vertical-align: -2px; color: var(--slate-600); }
+
+/* Profile type cards */
+.type-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.type-card { position: relative; display: block; cursor: pointer; }
+.type-card input { position: absolute; top: 16px; right: 16px; width: 20px; height: 20px; margin: 0; accent-color: var(--teal-700); }
+.type-body {
+  display: grid; gap: 4px; height: 100%; padding: 18px 44px 18px 18px;
+  border: 1px solid var(--slate-300); border-radius: 14px; background: var(--white);
+  transition: border-color 0.15s, background-color 0.15s, box-shadow 0.15s;
+}
+.type-card:hover .type-body { border-color: var(--slate-500); }
+.type-card input:checked + .type-body { border-color: var(--teal-700); background: var(--teal-50); box-shadow: inset 0 0 0 1px var(--teal-700); }
+.type-card input:focus-visible + .type-body { box-shadow: var(--ring); }
+.type-ico { display: grid; place-items: center; width: 40px; height: 40px; margin-bottom: 8px; border-radius: 11px; background: var(--paper); color: var(--teal-700); font-size: 1.2rem; }
+.type-card input:checked + .type-body .type-ico { background: var(--teal-700); color: var(--white); }
+.type-body strong { font-family: var(--font-display); font-size: 1.02rem; color: var(--ink); line-height: 1.25; }
+.type-body small { font-size: 0.88rem; color: var(--slate-600); line-height: 1.45; }
+@media (max-width: 560px) { .type-grid { grid-template-columns: 1fr; } }
+
+/* Field grid */
+.field-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.field-wide { grid-column: 1 / -1; }
+.field .lock { margin-left: 6px; font-size: 0.86em; vertical-align: -1px; color: var(--slate-600); }
+.field-group-title {
+  grid-column: 1 / -1; margin-top: 8px; padding-top: 22px; border-top: 1px solid var(--line);
+  font-family: var(--font-body); font-size: 0.76rem; font-weight: 700; letter-spacing: 0.13em; text-transform: uppercase; color: var(--teal-700);
+}
+.field-group-title:first-child { margin-top: 0; padding-top: 0; border-top: 0; }
+.counter { justify-self: end; margin-top: -2px; font-size: 0.8rem; color: var(--slate-600); font-variant-numeric: tabular-nums; }
+@media (max-width: 620px) { .field-grid { grid-template-columns: 1fr; } }
+
+.submit-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin-top: 24px; }
+
+/* Aside */
+.viewer-list { display: grid; gap: 10px; margin-top: 16px; }
+.viewer-list li { display: grid; grid-template-columns: auto 1fr; gap: 12px; align-items: center; font-size: 0.95rem; font-weight: 500; color: var(--ink); }
+.viewer-list li > span { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 10px; background: var(--teal-50); color: var(--teal-700); font-size: 1.05rem; }
+.viewer-list li.is-admin > span { background: var(--amber-50); color: var(--amber-700); }
+.viewer-list small { display: block; font-size: 0.82rem; font-weight: 400; color: var(--slate-600); }
+.aside-note { display: grid; grid-template-columns: auto 1fr; gap: 10px; margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--line); font-size: 0.88rem; color: var(--slate-600); }
+.aside-note .ico { margin-top: 3px; }
+
+.next-steps { display: grid; gap: 0; margin-top: 16px; counter-reset: next; }
+.next-steps li { position: relative; display: grid; gap: 2px; padding: 0 0 18px 44px; counter-increment: next; }
+.next-steps li:last-child { padding-bottom: 0; }
+.next-steps li::before {
+  content: counter(next); position: absolute; left: 0; top: 0;
+  display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%;
+  background: var(--paper); border: 1px solid var(--slate-300); color: var(--ink); font-size: 0.82rem; font-weight: 700;
+}
+.next-steps li::after { content: ""; position: absolute; left: 13.5px; top: 32px; bottom: 4px; width: 1px; background: var(--slate-300); }
+.next-steps li:last-child::after { display: none; }
+.next-steps strong { font-size: 0.96rem; color: var(--ink); }
+.next-steps span { font-size: 0.9rem; color: var(--slate-600); }
+
+/* Success */
+.success { text-align: left; }
+.success:focus { outline: none; }
+.success-ico { display: grid; place-items: center; width: 56px; height: 56px; margin-bottom: 20px; border-radius: 50%; background: var(--teal-700); color: var(--white); font-size: 1.6rem; box-shadow: 0 0 0 8px var(--teal-50); }
+.success-ico .ico { stroke-width: 2.6; }
+.success h2 { font-size: clamp(1.5rem, 3vw, 2rem); }
+.success > p:not(.eyebrow) { margin-top: 12px; max-width: 60ch; }
+.summary { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 24px; margin: 28px 0 0; padding: 22px; border-radius: 14px; background: var(--paper); border: 1px solid var(--line); }
+.summary dt { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--slate-600); }
+.summary dd { margin: 4px 0 0; font-weight: 500; color: var(--ink); overflow-wrap: anywhere; }
+.success-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+@media (max-width: 560px) { .summary { grid-template-columns: 1fr; } }
