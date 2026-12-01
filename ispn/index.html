@@ -205,10 +205,16 @@ styles: [landing]
       <article class="tier tier-1">
         <span class="tier-ico">{% include ispn/icon.html name="shield" %}</span>
         <p class="tier-tag">Tier 1 &bull; Full database control</p>
-        <h3>ISPN &amp; Embassy Admin Panel</h3>
+        <h3>ISPN Admin Panel</h3>
         <p>Complete oversight across all four database segments and user permissions.</p>
       </article>
       <div class="tier-branch" aria-hidden="true"></div>
+      <article class="tier tier-p">
+        <span class="tier-ico">{% include ispn/icon.html name="flag" %}</span>
+        <p class="tier-tag">Partner &bull; Read-only overview</p>
+        <h3>Embassy</h3>
+        <p>Overview of all four databases, without admin controls.</p>
+      </article>
       <article class="tier tier-2">
         <span class="tier-ico">{% include ispn/icon.html name="filter" %}</span>
         <p class="tier-tag">Tier 2 &bull; Major &amp; interest filter</p>
@@ -277,7 +283,7 @@ styles: [landing]
 <section class="section section-paper" id="governance">
   <div class="container">
     <div class="section-head reveal">
-      <p class="eyebrow">ISPN &amp; Embassy admin governance</p>
+      <p class="eyebrow">ISPN admin governance</p>
       <h2>Who can see what, at a glance</h2>
       <p>Complete oversight across all four database segments and user permissions.</p>
     </div>
@@ -293,10 +299,16 @@ styles: [landing]
         </thead>
         <tbody>
           <tr>
-            <th scope="row" data-label="Stakeholder role">ISPN / Embassy Admin</th>
+            <th scope="row" data-label="Stakeholder role">ISPN Admin</th>
             <td data-label="Accessible data">All 4 databases</td>
             <td data-label="Filtering scope">Unrestricted global view</td>
             <td data-label="Control level"><span class="pill pill-amber">Full master admin</span></td>
+          </tr>
+          <tr>
+            <th scope="row" data-label="Stakeholder role">Embassy <span class="row-note">Partner</span></th>
+            <td data-label="Accessible data">All 4 databases</td>
+            <td data-label="Filtering scope">All majors &amp; fields</td>
+            <td data-label="Control level"><span class="pill">Read-only overview</span></td>
           </tr>
           <tr>
             <th scope="row" data-label="Stakeholder role">Employers &amp; Headhunters</th>
@@ -338,7 +350,7 @@ styles: [landing]
       <li class="reveal">
         <span class="step-num">02</span>
         <h3>Admin &amp; Portal Build</h3>
-        <p>Develop ISPN/Embassy dashboard and role-based filters.</p>
+        <p>Develop the ISPN admin dashboard and role-based filters.</p>
       </li>
       <li class="reveal">
         <span class="step-num">03</span>
