@@ -106,21 +106,27 @@
     }
   ];
 
-  /* ---------- Stakeholder roles (governance matrix) ---------- */
+  /* ---------- Stakeholder roles (governance matrix) ----------
+     ISPN Admin is the only role with control. The Embassy is a partner with a
+     read-only overview; tier 0 marks a partner outside the numbered tiers. */
   var ROLES = [
-    { id: 'admin', tier: 1, icon: 'shield', label: 'ISPN / Embassy Admin',
+    { id: 'admin', tier: 1, icon: 'shield', label: 'ISPN Admin', many: 'ISPN admins',
       dbs: ['study', 'fresher', 'experienced', 'network'],
       data: 'All 4 databases', scope: 'Unrestricted global view', control: 'Full master admin' },
-    { id: 'employer', tier: 2, icon: 'briefcase', label: 'Employer',
+    { id: 'embassy', tier: 0, icon: 'flag', label: 'Embassy', many: 'Embassy',
+      dbs: ['study', 'fresher', 'experienced', 'network'],
+      defaults: ['cs', 'ee', 'me', 'chem', 'bio', 'energy', 'biz', 'design', 'hum'],
+      data: 'All 4 databases', scope: 'All majors & fields', control: 'Read-only overview' },
+    { id: 'employer', tier: 2, icon: 'briefcase', label: 'Employer', many: 'Employers',
       dbs: ['fresher', 'experienced'], defaults: ['cs', 'ee'],
       data: 'Fresher & Experienced Seekers', scope: 'By major & job interests', control: 'Scoped read access' },
-    { id: 'headhunter', tier: 2, icon: 'target', label: 'Headhunter',
+    { id: 'headhunter', tier: 2, icon: 'target', label: 'Headhunter', many: 'Headhunters',
       dbs: ['fresher', 'experienced'], defaults: ['me', 'chem', 'biz'],
       data: 'Fresher & Experienced Seekers', scope: 'By major & job interests', control: 'Scoped read access' },
-    { id: 'professor', tier: 2, icon: 'book', label: 'University Professor',
+    { id: 'professor', tier: 2, icon: 'book', label: 'University Professor', many: 'University professors',
       dbs: ['study'], defaults: ['cs'],
       data: 'Study Opportunity Seekers', scope: 'By major & research field', control: 'Scoped read access' },
-    { id: 'india', tier: 3, icon: 'globe', label: 'Company in India',
+    { id: 'india', tier: 3, icon: 'globe', label: 'Company in India', many: 'Companies in India',
       dbs: ['network'], defaults: ['ee', 'chem', 'energy'],
       data: 'Korea Professional Network', scope: 'By field expertise', control: 'Network directory' }
   ];
