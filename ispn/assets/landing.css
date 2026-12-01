@@ -260,7 +260,6 @@
 .matrix tbody th { font-family: var(--font-display); font-size: 1.04rem; font-weight: 600; color: var(--ink); }
 .matrix tbody tr:first-child th, .matrix tbody tr:first-child td { border-top: 0; }
 .matrix tbody tr:hover { background: var(--paper); }
-.row-note { margin-left: 8px; padding: 2px 8px; border-radius: 999px; background: var(--paper); border: 1px solid var(--line); font-family: var(--font-body); font-size: 0.72rem; font-weight: 600; letter-spacing: 0.04em; color: var(--slate-600); vertical-align: 2px; }
 @media (max-width: 760px) {
   .matrix thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
   .matrix, .matrix tbody, .matrix tr, .matrix th, .matrix td { display: block; }
