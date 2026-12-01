@@ -1,5 +1,5 @@
-/* ISPN — portal preview: role switching, the Tier 1 admin panel and the
-   scoped Tier 2 / Tier 3 partner views.
+/* ISPN — portal preview: role switching, the Tier 1 ISPN admin panel and the
+   read-only partner views (Embassy, Tier 2, Tier 3).
    Copyright (c) Ayush Patel. All rights reserved. */
 (function () {
   'use strict';
@@ -39,7 +39,7 @@
   function renderSummary() {
     var r = role();
     summary.innerHTML =
-      '<div class="rs-role"><dt>Role</dt><dd><span class="tier-badge tier-' + r.tier + '">Tier ' + r.tier + '</span>' + esc(r.label) + '</dd></div>' +
+      '<div class="rs-role"><dt>Role</dt><dd><span class="tier-badge tier-' + r.tier + '">' + (r.tier ? 'Tier ' + r.tier : 'Partner') + '</span>' + esc(r.label) + '</dd></div>' +
       '<div><dt>Accessible data</dt><dd>' + esc(r.data) + '</dd></div>' +
       '<div><dt>Filtering scope</dt><dd>' + esc(r.scope) + '</dd></div>' +
       '<div><dt>Control level</dt><dd>' + esc(r.control) + '</dd></div>';
@@ -54,8 +54,9 @@
       var wait = mine.filter(function (p) { return p.status !== 'verified'; }).length;
       tiles.push({ label: d.short, value: mine.length, sub: wait ? wait + ' pending' : 'All verified', icon: d.icon });
     });
-    tiles.push({ label: 'Awaiting verification', value: pending, sub: pending ? 'Review below' : 'Nothing to review', icon: 'user-check', warn: pending > 0 });
-    $('admin-stats').innerHTML = tiles.map(function (t) {
+    tiles.push({ label: 'Awaiting verification', value: pending, icon: 'user-check', warn: pending > 0,
+      sub: !pending ? 'Nothing to review' : state.role === 'admin' ? 'Review below' : 'With ISPN admins' });
+    $('overview-stats').innerHTML = tiles.map(function (t) {
       return '<div class="stat' + (t.lead ? ' stat-lead' : '') + (t.warn ? ' stat-warn' : '') + '">' +
         '<span class="stat-ico">' + icon(t.icon) + '</span>' +
         '<p class="stat-label">' + esc(t.label) + '</p>' +
@@ -127,7 +128,6 @@
 
   function renderAdmin() {
     var all = store.list();
-    renderStats(all);
     renderMajors(all);
     renderRequests(all);
     renderTable(all);
@@ -151,7 +151,7 @@
     setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
   }
 
-  /* ---------- Tier 2 / 3: scoped views ---------- */
+  /* ---------- Partners: read-only views ---------- */
   function renderScope() {
     var r = role(), chosen = state.scope[r.id];
     $('scope-title').textContent = r.tier === 3 ? 'Access scope · field expertise' : 'Access scope · majors';
@@ -259,6 +259,9 @@
   function render() {
     var admin = state.role === 'admin';
     renderSummary();
+    var overview = role().dbs.length === ISPN.DATABASES.length;   // ISPN Admin and Embassy
+    $('overview-stats').hidden = !overview;
+    if (overview) renderStats(store.list());
     $('view-admin').hidden = !admin;
     $('view-scoped').hidden = admin;
     if (admin) renderAdmin(); else renderScoped();
@@ -307,7 +310,7 @@
     var status = e.target.closest('[data-status]');
     if (status) {
       store.setStatus(status.getAttribute('data-status'), status.getAttribute('data-to'));
-      renderAdmin();
+      render();
       return;
     }
 

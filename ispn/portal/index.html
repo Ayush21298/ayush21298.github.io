@@ -2,8 +2,9 @@
 layout: ispn
 title: "Portal preview | ISPN — Indian Students & Professional Network"
 description: >-
-  Interactive preview of the ISPN portal: the admin panel and the role-based
-  views for employers, headhunters, university professors and companies in India.
+  Interactive preview of the ISPN portal: the ISPN admin panel and the partner
+  views for the Embassy, employers, headhunters, university professors and
+  companies in India.
 nav: portal
 noindex: true
 sitemap: false
@@ -32,7 +33,11 @@ scripts: [data, portal]
       <div class="role-grid">
         <label class="role-card">
           <input type="radio" name="role" value="admin" checked>
-          <span class="role-body"><span class="role-ico">{% include ispn/icon.html name="shield" %}</span><span><small>Tier 1</small><strong>ISPN / Embassy Admin</strong></span></span>
+          <span class="role-body"><span class="role-ico">{% include ispn/icon.html name="shield" %}</span><span><small>Tier 1</small><strong>ISPN Admin</strong></span></span>
+        </label>
+        <label class="role-card">
+          <input type="radio" name="role" value="embassy">
+          <span class="role-body"><span class="role-ico">{% include ispn/icon.html name="flag" %}</span><span><small>Partner</small><strong>Embassy</strong></span></span>
         </label>
         <label class="role-card">
           <input type="radio" name="role" value="employer">
@@ -55,9 +60,10 @@ scripts: [data, portal]
 
     <dl class="role-summary panel" id="role-summary"></dl>
 
+    <div class="stats" id="overview-stats" hidden></div>
+
     <!-- Tier 1: admin panel -->
     <div class="view" id="view-admin" hidden>
-      <div class="stats" id="admin-stats"></div>
 
       <div class="admin-cols">
         <section class="panel panel-pad" aria-labelledby="majors-title">
@@ -125,7 +131,7 @@ scripts: [data, portal]
       </section>
     </div>
 
-    <!-- Tier 2 and 3: scoped partner views -->
+    <!-- Partners (Embassy, Tier 2, Tier 3): read-only views -->
     <div class="view" id="view-scoped" hidden>
       <section class="panel panel-pad" aria-labelledby="scope-title">
         <div class="scope-head">
