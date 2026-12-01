@@ -1,0 +1,28 @@
+<header class="site-header" id="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="/ispn/" aria-label="ISPN — Indian Students &amp; Professional Network, home">
+      {% include ispn/logo.html %}
+      <span class="brand-text">
+        <span class="brand-name">ISPN</span>
+        <span class="brand-sub">Indian Students &amp; Professional Network</span>
+      </span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+      <span class="sr-only">Menu</span>
+      {% include ispn/icon.html name="menu" class="when-closed" %}{% include ispn/icon.html name="x" class="when-open" %}
+    </button>
+    <nav class="site-nav" id="site-nav" aria-label="Primary">
+      <ul class="nav-links">
+        <li><a href="/ispn/#vision">Vision</a></li>
+        <li><a href="/ispn/#databases">Databases</a></li>
+        <li><a href="/ispn/#access">Access</a></li>
+        <li><a href="/ispn/#partners">Partners</a></li>
+        <li><a href="/ispn/#roadmap">Roadmap</a></li>
+      </ul>
+      <div class="nav-cta">
+        <a class="btn btn-ghost btn-sm" href="/ispn/portal/"{% if page.nav == 'portal' %} aria-current="page"{% endif %}>Portal preview</a>
+        <a class="btn btn-primary btn-sm" href="/ispn/join/"{% if page.nav == 'join' %} aria-current="page"{% endif %}>Join the network</a>
+      </div>
+    </nav>
+  </div>
+</header>
