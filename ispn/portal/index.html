@@ -1,0 +1,161 @@
+---
+layout: ispn
+title: "Portal preview | ISPN — Indian Students & Professional Network"
+description: >-
+  Interactive preview of the ISPN portal: the admin panel and the role-based
+  views for employers, headhunters, university professors and companies in India.
+nav: portal
+noindex: true
+sitemap: false
+styles: [app, portal]
+scripts: [data, portal]
+---
+<section class="app-hero">
+  <div class="container">
+    <p class="eyebrow">Portal preview</p>
+    <h1>One portal, a different view for every role</h1>
+    <p class="lead">Switch between stakeholder roles to see exactly which databases, filters and controls each one gets under the proposed role-based access architecture.</p>
+  </div>
+</section>
+
+<section class="app-body">
+  <div class="container portal">
+    <noscript><p class="notice noscript">{% include ispn/icon.html name="info" %}<span>The portal preview needs JavaScript to switch roles and filter profiles.</span></p></noscript>
+
+    <p class="notice">
+      {% include ispn/icon.html name="info" %}
+      <span><strong>Interactive preview with fictional sample profiles.</strong> Sign-in, partner verification and server-enforced permissions belong to the MVP build. Here, role switching is open so each view can be reviewed.</span>
+    </p>
+
+    <fieldset class="roles">
+      <legend>Viewing as</legend>
+      <div class="role-grid">
+        <label class="role-card">
+          <input type="radio" name="role" value="admin" checked>
+          <span class="role-body"><span class="role-ico">{% include ispn/icon.html name="shield" %}</span><span><small>Tier 1</small><strong>ISPN / Embassy Admin</strong></span></span>
+        </label>
+        <label class="role-card">
+          <input type="radio" name="role" value="employer">
+          <span class="role-body"><span class="role-ico">{% include ispn/icon.html name="briefcase" %}</span><span><small>Tier 2</small><strong>Employer</strong></span></span>
+        </label>
+        <label class="role-card">
+          <input type="radio" name="role" value="headhunter">
+          <span class="role-body"><span class="role-ico">{% include ispn/icon.html name="target" %}</span><span><small>Tier 2</small><strong>Headhunter</strong></span></span>
+        </label>
+        <label class="role-card">
+          <input type="radio" name="role" value="professor">
+          <span class="role-body"><span class="role-ico">{% include ispn/icon.html name="book" %}</span><span><small>Tier 2</small><strong>University Professor</strong></span></span>
+        </label>
+        <label class="role-card">
+          <input type="radio" name="role" value="india">
+          <span class="role-body"><span class="role-ico">{% include ispn/icon.html name="globe" %}</span><span><small>Tier 3</small><strong>Company in India</strong></span></span>
+        </label>
+      </div>
+    </fieldset>
+
+    <dl class="role-summary panel" id="role-summary"></dl>
+
+    <!-- Tier 1: admin panel -->
+    <div class="view" id="view-admin" hidden>
+      <div class="stats" id="admin-stats"></div>
+
+      <div class="admin-cols">
+        <section class="panel panel-pad" aria-labelledby="majors-title">
+          <h2 class="panel-title" id="majors-title">Profiles by major</h2>
+          <p class="panel-sub">Across all four databases</p>
+          <ul class="bars" id="admin-majors"></ul>
+        </section>
+        <section class="panel panel-pad" aria-labelledby="requests-title">
+          <h2 class="panel-title" id="requests-title">Introduction requests</h2>
+          <p class="panel-sub">Raised by partners from their scoped views</p>
+          <ul class="requests" id="admin-requests"></ul>
+        </section>
+      </div>
+
+      <section class="panel" aria-labelledby="table-title">
+        <div class="table-head">
+          <div>
+            <h2 class="panel-title" id="table-title">All profiles</h2>
+            <p class="panel-sub" id="admin-count" role="status"></p>
+          </div>
+          <div class="table-actions">
+            <button class="btn btn-ghost btn-sm" type="button" id="admin-export">{% include ispn/icon.html name="download" %} Export CSV</button>
+            <button class="btn btn-ghost btn-sm" type="button" id="admin-reset">{% include ispn/icon.html name="reset" %} Reset preview</button>
+          </div>
+        </div>
+        <div class="filters">
+          <div class="field">
+            <label for="a-search">Search</label>
+            <input class="input" type="search" id="a-search" placeholder="Name, skill, role…" autocomplete="off">
+          </div>
+          <div class="field">
+            <label for="a-db">Database</label>
+            <select class="select" id="a-db"><option value="">All databases</option></select>
+          </div>
+          <div class="field">
+            <label for="a-major">Major</label>
+            <select class="select" id="a-major"><option value="">All majors</option></select>
+          </div>
+          <div class="field">
+            <label for="a-status">Status</label>
+            <select class="select" id="a-status">
+              <option value="">Any status</option>
+              <option value="verified">Verified</option>
+              <option value="pending">Pending</option>
+            </select>
+          </div>
+        </div>
+        <div class="table-scroll" tabindex="0" role="region" aria-label="Profiles table, scrollable">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th scope="col">ID</th>
+                <th scope="col">Member</th>
+                <th scope="col">Database</th>
+                <th scope="col">Major</th>
+                <th scope="col">Location</th>
+                <th scope="col">Status</th>
+                <th scope="col"><span class="sr-only">Actions</span></th>
+              </tr>
+            </thead>
+            <tbody id="admin-rows"></tbody>
+          </table>
+        </div>
+        <p class="empty" id="admin-empty" hidden>No profiles match these filters.</p>
+      </section>
+    </div>
+
+    <!-- Tier 2 and 3: scoped partner views -->
+    <div class="view" id="view-scoped" hidden>
+      <section class="panel panel-pad" aria-labelledby="scope-title">
+        <div class="scope-head">
+          <div>
+            <h2 class="panel-title" id="scope-title">Access scope</h2>
+            <p class="panel-sub">Assigned by ISPN admins when a partner is verified. Editable here so you can try different scopes.</p>
+          </div>
+          <span class="tag tag-plain" id="scope-count"></span>
+        </div>
+        <div class="chips" id="scope-chips" role="group" aria-labelledby="scope-title"></div>
+      </section>
+
+      <div class="browse-bar">
+        <div class="chips" id="db-tabs" role="radiogroup" aria-label="Database"></div>
+        <div class="field browse-search">
+          <label class="sr-only" for="s-search">Search matched profiles</label>
+          <input class="input" type="search" id="s-search" placeholder="Search skills, roles, interests…" autocomplete="off">
+        </div>
+      </div>
+
+      <p class="result-count" id="scoped-count" role="status"></p>
+      <div class="cards" id="scoped-cards"></div>
+      <div class="empty empty-card" id="scoped-empty" hidden></div>
+    </div>
+  </div>
+</section>
+
+<dialog class="profile-dialog" id="profile-dialog" aria-labelledby="dialog-title">
+  <div class="dialog-inner">
+    <button class="dialog-close" type="button" id="dialog-close" aria-label="Close profile">{% include ispn/icon.html name="x" %}</button>
+    <div id="dialog-body"></div>
+  </div>
+</dialog>
