@@ -91,10 +91,10 @@
     document.getElementById('aside-db').textContent = db.label;
     var viewers = ISPN.ROLES.filter(function (r) { return r.id !== 'admin' && r.dbs.indexOf(db.id) > -1; });
     document.getElementById('aside-viewers').innerHTML = viewers.map(function (r) {
-      return '<li><span>' + icon(r.icon) + '</span><div>' + esc(r.label === 'Company in India' ? 'Companies in India' : r.label + 's') +
+      return '<li><span>' + icon(r.icon) + '</span><div>' + esc(r.many) +
         '<small>' + esc(r.scope) + '</small></div></li>';
     }).join('') +
-      '<li class="is-admin"><span>' + icon('shield') + '</span><div>ISPN / Embassy admins<small>Verification and oversight</small></div></li>';
+      '<li class="is-admin"><span>' + icon('shield') + '</span><div>ISPN admins<small>Verification and oversight</small></div></li>';
   }
 
   /* ---------- Reading & validating ---------- */
