@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>{{ page.title | escape }}</title>
+    <meta name="description" content="{{ page.description | strip_newlines | strip | escape }}">
+    <meta name="author" content="Ayush Patel">
+    <meta name="copyright" content="&copy; {{ site.time | date: '%Y' }} Ayush Patel. All rights reserved.">
+    {%- if page.noindex %}
+    <meta name="robots" content="noindex, follow">
+    {%- endif %}
+    <link rel="canonical" href="{{ page.url | absolute_url }}">
+    <link rel="author" href="https://ayushpatel.com/">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="ISPN — Indian Students &amp; Professional Network">
+    <meta property="og:title" content="{{ page.title | escape }}">
+    <meta property="og:description" content="{{ page.description | strip_newlines | strip | escape }}">
+    <meta property="og:url" content="{{ page.url | absolute_url }}">
+    <meta property="og:image" content="{{ '/ispn/assets/og.png' | absolute_url }}">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="theme-color" content="#0f172a">
+    <meta name="format-detection" content="telephone=no">
+    <link rel="icon" href="/ispn/assets/favicon.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap">
+    {%- assign v = site.time | date: '%Y%m%d%H%M' %}
+    <link rel="stylesheet" href="/ispn/assets/base.css?v={{ v }}">
+    {%- for css in page.styles %}
+    <link rel="stylesheet" href="/ispn/assets/{{ css }}.css?v={{ v }}">
+    {%- endfor %}
+    <script>document.documentElement.className += ' js';</script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to main content</a>
+    {% include ispn/sprite.html %}
+    {% include ispn/header.html %}
+    <main id="main">
+      {{ content }}
+    </main>
+    {% include ispn/footer.html %}
+    <script src="/ispn/assets/site.js?v={{ v }}" defer></script>
+    {%- for js in page.scripts %}
+    <script src="/ispn/assets/{{ js }}.js?v={{ v }}" defer></script>
+    {%- endfor %}
+  </body>
+</html>
