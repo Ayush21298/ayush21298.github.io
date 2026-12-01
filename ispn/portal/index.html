@@ -2,8 +2,8 @@
 layout: ispn
 title: "Portal preview | ISPN — Indian Students & Professional Network"
 description: >-
-  Interactive preview of the ISPN portal: the ISPN admin panel and the partner
-  views for the Embassy, employers, headhunters, university professors and
+  Interactive preview of the ISPN portal: the ISPN admin panel and the read-only
+  views for partners, employers, headhunters, university professors and
   companies in India.
 nav: portal
 noindex: true
@@ -36,8 +36,8 @@ scripts: [data, portal]
           <span class="role-body"><span class="role-ico">{% include ispn/icon.html name="shield" %}</span><span><small>Tier 1</small><strong>ISPN Admin</strong></span></span>
         </label>
         <label class="role-card">
-          <input type="radio" name="role" value="embassy">
-          <span class="role-body"><span class="role-ico">{% include ispn/icon.html name="flag" %}</span><span><small>Partner</small><strong>Embassy</strong></span></span>
+          <input type="radio" name="role" value="partner">
+          <span class="role-body"><span class="role-ico">{% include ispn/icon.html name="flag" %}</span><span><small>Read-only</small><strong>Partner</strong></span></span>
         </label>
         <label class="role-card">
           <input type="radio" name="role" value="employer">
@@ -131,7 +131,7 @@ scripts: [data, portal]
       </section>
     </div>
 
-    <!-- Partners (Embassy, Tier 2, Tier 3): read-only views -->
+    <!-- Partner, Tier 2 and Tier 3: read-only views -->
     <div class="view" id="view-scoped" hidden>
       <section class="panel panel-pad" aria-labelledby="scope-title">
         <div class="scope-head">
