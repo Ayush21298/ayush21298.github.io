@@ -1,0 +1,121 @@
+---
+layout: ispn
+title: "Join the network | ISPN — Indian Students & Professional Network"
+description: >-
+  Register with the ISPN Digital Talent & Network Hub as a study opportunity
+  seeker, fresher, experienced professional or Korea-based field expert.
+nav: join
+styles: [app, join]
+scripts: [data, join]
+---
+<section class="app-hero">
+  <div class="container">
+    <p class="eyebrow">Member registration</p>
+    <h1>Join the ISPN network</h1>
+    <p class="lead">Pick the database that matches your stage. Your profile is tagged by major and interest, so it reaches only the universities, employers and companies it is relevant to.</p>
+  </div>
+</section>
+
+<section class="app-body">
+  <div class="container join-layout">
+    <div class="join-main">
+      <noscript><p class="notice noscript">{% include ispn/icon.html name="info" %}<span>The registration preview needs JavaScript to build the form for each profile type.</span></p></noscript>
+
+      <p class="notice" id="join-notice">
+        {% include ispn/icon.html name="info" %}
+        <span><strong>Preview build.</strong> This form demonstrates the proposed database fields. Anything you submit is saved only in this browser &mdash; nothing is sent to ISPN or to any server.</span>
+      </p>
+
+      <form class="join-form" id="join-form" novalidate>
+        <fieldset class="step panel panel-pad">
+          <legend><span class="step-no">1</span>Choose your profile type</legend>
+          <div class="type-grid">
+            <label class="type-card">
+              <input type="radio" name="db" value="study" checked>
+              <span class="type-body">
+                <span class="type-ico">{% include ispn/icon.html name="cap" %}</span>
+                <strong>Study Opportunity Seeker</strong>
+                <small>Students pursuing Korean university admissions.</small>
+              </span>
+            </label>
+            <label class="type-card">
+              <input type="radio" name="db" value="fresher">
+              <span class="type-body">
+                <span class="type-ico">{% include ispn/icon.html name="briefcase" %}</span>
+                <strong>Fresher Job Seeker</strong>
+                <small>Entry-level graduates seeking roles in Korea.</small>
+              </span>
+            </label>
+            <label class="type-card">
+              <input type="radio" name="db" value="experienced">
+              <span class="type-body">
+                <span class="type-ico">{% include ispn/icon.html name="trending" %}</span>
+                <strong>Experienced Job Seeker</strong>
+                <small>Skilled professionals exploring career advancement.</small>
+              </span>
+            </label>
+            <label class="type-card">
+              <input type="radio" name="db" value="network">
+              <span class="type-body">
+                <span class="type-ico">{% include ispn/icon.html name="network" %}</span>
+                <strong>Professional Network in Korea</strong>
+                <small>Field-specific experts organized by domain.</small>
+              </span>
+            </label>
+          </div>
+        </fieldset>
+
+        <fieldset class="step panel panel-pad">
+          <legend><span class="step-no">2</span>Your details</legend>
+          <p class="step-note"><span class="req" aria-hidden="true">*</span> Required. Fields marked {% include ispn/icon.html name="lock" %} are personal and stay hidden from partners.</p>
+          <div class="field-grid" id="join-fields"></div>
+        </fieldset>
+
+        <fieldset class="step panel panel-pad">
+          <legend><span class="step-no">3</span>Consent &amp; submit</legend>
+          <div class="field" id="field-consent">
+            <label class="check">
+              <input type="checkbox" id="f-consent" name="consent" aria-describedby="err-consent">
+              <span>I agree that ISPN may store this profile and share it with verified partners whose access scope matches my major. <span class="req" aria-hidden="true">*</span></span>
+            </label>
+            <p class="error" id="err-consent" hidden></p>
+          </div>
+          <div class="submit-row">
+            <button class="btn btn-primary" type="submit">Submit profile {% include ispn/icon.html name="arrow-right" %}</button>
+            <p class="hint">New profiles start as <strong>Pending</strong> until ISPN verifies them.</p>
+          </div>
+        </fieldset>
+      </form>
+
+      <section class="success panel panel-pad" id="join-success" tabindex="-1" hidden aria-labelledby="success-title">
+        <span class="success-ico">{% include ispn/icon.html name="check" %}</span>
+        <p class="eyebrow">Profile created</p>
+        <h2 id="success-title">You&rsquo;re in the preview database</h2>
+        <p id="success-text"></p>
+        <dl class="summary" id="success-summary"></dl>
+        <div class="success-actions">
+          <a class="btn btn-primary" href="/ispn/portal/?role=admin">See it in the admin preview {% include ispn/icon.html name="arrow-right" %}</a>
+          <button class="btn btn-ghost" type="button" id="join-again">Register another profile</button>
+        </div>
+      </section>
+    </div>
+
+    <aside class="join-aside" aria-label="How registration works">
+      <div class="panel panel-pad">
+        <h2 class="panel-title">Who can discover this profile</h2>
+        <p class="panel-sub" id="aside-db"></p>
+        <ul class="viewer-list" id="aside-viewers"></ul>
+        <p class="aside-note">{% include ispn/icon.html name="lock" %}<span>Name, email and links are hidden from partners until ISPN arranges an introduction.</span></p>
+      </div>
+      <div class="panel panel-pad">
+        <h2 class="panel-title">What happens next</h2>
+        <ol class="next-steps">
+          <li><strong>Register</strong><span>Submit your profile with a major and interests.</span></li>
+          <li><strong>Verification</strong><span>ISPN admins review and verify it.</span></li>
+          <li><strong>Discovery</strong><span>Partners matched to your major can find it.</span></li>
+          <li><strong>Introduction</strong><span>ISPN connects you when a partner asks.</span></li>
+        </ol>
+      </div>
+    </aside>
+  </div>
+</section>
