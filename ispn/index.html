@@ -6,17 +6,46 @@ description: >-
   connecting Indian students, job seekers and field experts in Korea with
   universities, employers and Indian industry.
 styles: [landing]
-# People shown in the Team section. Add one entry per person:
-#   - name: Full Name        (required)
-#     note: Short descriptor (optional, e.g. an area of work; no office titles)
-#     url: https://...       (optional link on the name)
-admins:
-  - name: Ayush Patel
+# ---- Team section data ---------------------------------------------------
+# People: one entry per person, referenced by key from `founders` / `admins`.
+#   name (required), photo, url, email (all optional; shown only when present)
+people:
+  ayush:
+    name: Ayush Patel
+    photo: /ispn/assets/team/ayush-patel.jpg
     url: https://ayushpatel.com/
-core_team:
-  - name: Ayush Patel
-    note: Platform design & development
-    url: https://ayushpatel.com/
+    email: contact@ayushpatel.com
+  anil:
+    name: Anil Kavala
+  vasudeva:
+    name: M Vasudeva Reddy
+  suresh:
+    name: Suresh Kumar
+founders: [ayush, anil, vasudeva, suresh]
+admins: [ayush, anil, vasudeva]
+# Organisations: name (required), short (acronym), logo, url, email, tag (optional).
+board:
+  - name: IIT Alumni Association of South Korea
+    short: IITAAK
+    logo: /ispn/assets/team/iitaak.png
+    url: https://www.iitalumkorea.org/
+  - name: Telugu Association of South Korea
+    short: TASK
+  - name: Daegu Indians
+    short: DI
+    plain: true
+  - name: Embassy of India in the Republic of Korea
+    icon: flag
+    tag: Advisory member
+partner_orgs:
+  - name: Korea Tamil Sangam
+    short: KTS
+  - name: UP Association
+    short: UPA
+  - name: Keralites in Korea
+    short: KIK
+  - name: Bengali Association in Korea
+    short: BAK
 ---
 <section class="hero">
   <div class="container hero-grid">
@@ -405,35 +434,44 @@ core_team:
   <div class="container">
     <div class="section-head center reveal">
       <p class="eyebrow">Team</p>
-      <h2>The people behind ISPN</h2>
-      <p>The admins and core team who run the network and build the platform.</p>
+      <h2>The people and organisations behind ISPN</h2>
+      <p>The founders and admins who run the network, and the community organisations that back it.</p>
     </div>
-    <div class="people-groups">
-      <section class="people-group is-admin reveal" aria-labelledby="admin-title">
-        <h3 id="admin-title"><span>{% include ispn/icon.html name="shield" %}</span>Admin</h3>
-        <p>Oversee the network, verify profiles and approve partner access.</p>
-        <ul class="people">
-          {%- for m in page.admins %}
-          {% include ispn/person.html person=m %}
-          {%- else %}
-          <li class="person person-tba">
-            <span class="person-avatar">{% include ispn/icon.html name="users" %}</span>
-            <span><span class="person-name">To be announced</span><span class="person-note">Admins will be listed here.</span></span>
-          </li>
+    <div class="team-grid">
+      <section class="people-group is-wide is-founders reveal" aria-labelledby="founders-title">
+        <h3 id="founders-title"><span>{% include ispn/icon.html name="compass" %}</span>Founders</h3>
+        <ul class="founders">
+          {%- for id in page.founders %}
+          {%- assign member = page.people[id] %}
+          {% include ispn/person.html person=member variant="card" %}
           {%- endfor %}
         </ul>
       </section>
-      <section class="people-group reveal" aria-labelledby="core-title">
-        <h3 id="core-title"><span>{% include ispn/icon.html name="users" %}</span>Core Team</h3>
-        <p>Build the platform, onboard members and work with partners.</p>
-        <ul class="people">
-          {%- for m in page.core_team %}
-          {% include ispn/person.html person=m %}
-          {%- else %}
-          <li class="person person-tba">
-            <span class="person-avatar">{% include ispn/icon.html name="users" %}</span>
-            <span><span class="person-name">To be announced</span><span class="person-note">Core team members will be listed here.</span></span>
-          </li>
+      <section class="people-group is-admin reveal" aria-labelledby="admin-title">
+        <h3 id="admin-title"><span>{% include ispn/icon.html name="shield" %}</span>Admin</h3>
+        <p>Oversee the network, verify profiles and approve partner access.</p>
+        <ul class="stack">
+          {%- for id in page.admins %}
+          {%- assign member = page.people[id] %}
+          {% include ispn/person.html person=member %}
+          {%- endfor %}
+        </ul>
+      </section>
+      <section class="people-group reveal" aria-labelledby="board-title">
+        <h3 id="board-title"><span>{% include ispn/icon.html name="users" %}</span>Board</h3>
+        <p>Community organisations on the ISPN board.</p>
+        <ul class="stack">
+          {%- for o in page.board %}
+          {% include ispn/org.html org=o %}
+          {%- endfor %}
+        </ul>
+      </section>
+      <section class="people-group is-wide reveal" aria-labelledby="orgs-title">
+        <h3 id="orgs-title"><span>{% include ispn/icon.html name="network" %}</span>Partners</h3>
+        <p>Community associations partnering with ISPN.</p>
+        <ul class="orgs">
+          {%- for o in page.partner_orgs %}
+          {% include ispn/org.html org=o %}
           {%- endfor %}
         </ul>
       </section>
