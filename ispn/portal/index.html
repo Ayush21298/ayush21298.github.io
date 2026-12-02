@@ -3,7 +3,7 @@ layout: ispn
 title: "Portal preview | ISPN — Indian Students & Professional Network"
 description: >-
   Interactive preview of the ISPN portal: the ISPN admin panel and the role-based
-  views for partners, employers, headhunters, university professors and
+  views for the Embassy advisor, employers, headhunters, university professors and
   companies in India.
 nav: portal
 noindex: true
@@ -36,8 +36,8 @@ scripts: [data, portal]
           <span class="role-body"><span class="role-ico">{% include ispn/icon.html name="shield" %}</span><span><small>Tier 1</small><strong>ISPN Admin</strong></span></span>
         </label>
         <label class="role-card">
-          <input type="radio" name="role" value="partner">
-          <span class="role-body"><span class="role-ico">{% include ispn/icon.html name="flag" %}</span><span><small>Embassy</small><strong>Partner</strong></span></span>
+          <input type="radio" name="role" value="advisor">
+          <span class="role-body"><span class="role-ico">{% include ispn/icon.html name="flag" %}</span><span><small>Advisor</small><strong>Embassy</strong></span></span>
         </label>
         <label class="role-card">
           <input type="radio" name="role" value="employer">
@@ -73,7 +73,7 @@ scripts: [data, portal]
         </section>
         <section class="panel panel-pad" aria-labelledby="requests-title">
           <h2 class="panel-title" id="requests-title">Introduction requests</h2>
-          <p class="panel-sub">Raised by partners from their scoped views</p>
+          <p class="panel-sub">Raised from the role-based views</p>
           <ul class="requests" id="admin-requests"></ul>
         </section>
       </div>
@@ -131,13 +131,13 @@ scripts: [data, portal]
       </section>
     </div>
 
-    <!-- Partner, Tier 2 and Tier 3: role-based views -->
+    <!-- Advisor, Tier 2 and Tier 3: role-based views -->
     <div class="view" id="view-scoped" hidden>
       <section class="panel panel-pad" aria-labelledby="scope-title">
         <div class="scope-head">
           <div>
             <h2 class="panel-title" id="scope-title">Access scope</h2>
-            <p class="panel-sub">Assigned by ISPN admins when a partner is verified. Editable here so you can try different scopes.</p>
+            <p class="panel-sub">Assigned by ISPN admins when an account is verified. Editable here so you can try different scopes.</p>
           </div>
           <span class="tag tag-plain" id="scope-count"></span>
         </div>

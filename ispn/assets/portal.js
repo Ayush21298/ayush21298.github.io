@@ -1,5 +1,5 @@
 /* ISPN — portal preview: role switching, the Tier 1 ISPN admin panel and the
-   role-based views (Partner, Tier 2, Tier 3).
+   role-based views (Advisor, Tier 2, Tier 3).
    Copyright (c) Ayush Patel. All rights reserved. */
 (function () {
   'use strict';
@@ -151,7 +151,7 @@
     setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
   }
 
-  /* ---------- Partners: role-based views ---------- */
+  /* ---------- Advisor and partners: role-based views ---------- */
   function renderScope() {
     var r = role(), chosen = state.scope[r.id];
     $('scope-title').textContent = r.tier === 3 ? 'Access scope · field expertise' : 'Access scope · majors';
@@ -259,7 +259,7 @@
   function render() {
     var admin = state.role === 'admin';
     renderSummary();
-    var overview = role().dbs.length === ISPN.DATABASES.length;   // ISPN Admin and Partner
+    var overview = role().dbs.length === ISPN.DATABASES.length;   // ISPN Admin and the Embassy advisor
     $('overview-stats').hidden = !overview;
     if (overview) renderStats(store.list());
     $('view-admin').hidden = !admin;
