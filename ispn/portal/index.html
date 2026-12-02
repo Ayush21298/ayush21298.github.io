@@ -2,7 +2,7 @@
 layout: ispn
 title: "Portal preview | ISPN — Indian Students & Professional Network"
 description: >-
-  Interactive preview of the ISPN portal: the ISPN admin panel and the read-only
+  Interactive preview of the ISPN portal: the ISPN admin panel and the role-based
   views for partners, employers, headhunters, university professors and
   companies in India.
 nav: portal
@@ -37,7 +37,7 @@ scripts: [data, portal]
         </label>
         <label class="role-card">
           <input type="radio" name="role" value="partner">
-          <span class="role-body"><span class="role-ico">{% include ispn/icon.html name="flag" %}</span><span><small>Read-only</small><strong>Partner</strong></span></span>
+          <span class="role-body"><span class="role-ico">{% include ispn/icon.html name="flag" %}</span><span><small>Embassy</small><strong>Partner</strong></span></span>
         </label>
         <label class="role-card">
           <input type="radio" name="role" value="employer">
@@ -131,7 +131,7 @@ scripts: [data, portal]
       </section>
     </div>
 
-    <!-- Partner, Tier 2 and Tier 3: read-only views -->
+    <!-- Partner, Tier 2 and Tier 3: role-based views -->
     <div class="view" id="view-scoped" hidden>
       <section class="panel panel-pad" aria-labelledby="scope-title">
         <div class="scope-head">

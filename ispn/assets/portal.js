@@ -1,5 +1,5 @@
 /* ISPN — portal preview: role switching, the Tier 1 ISPN admin panel and the
-   read-only views (Partner, Tier 2, Tier 3).
+   role-based views (Partner, Tier 2, Tier 3).
    Copyright (c) Ayush Patel. All rights reserved. */
 (function () {
   'use strict';
@@ -39,7 +39,7 @@
   function renderSummary() {
     var r = role();
     summary.innerHTML =
-      '<div class="rs-role"><dt>Role</dt><dd><span class="tier-badge tier-' + r.tier + '">' + (r.tier ? 'Tier ' + r.tier : 'Read-only') + '</span>' + esc(r.label) + '</dd></div>' +
+      '<div class="rs-role"><dt>Role</dt><dd><span class="tier-badge tier-' + r.tier + '">' + esc(r.tier ? 'Tier ' + r.tier : r.badge) + '</span>' + esc(r.label) + '</dd></div>' +
       '<div><dt>Accessible data</dt><dd>' + esc(r.data) + '</dd></div>' +
       '<div><dt>Filtering scope</dt><dd>' + esc(r.scope) + '</dd></div>' +
       '<div><dt>Control level</dt><dd>' + esc(r.control) + '</dd></div>';
@@ -151,7 +151,7 @@
     setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
   }
 
-  /* ---------- Partners: read-only views ---------- */
+  /* ---------- Partners: role-based views ---------- */
   function renderScope() {
     var r = role(), chosen = state.scope[r.id];
     $('scope-title').textContent = r.tier === 3 ? 'Access scope · field expertise' : 'Access scope · majors';
