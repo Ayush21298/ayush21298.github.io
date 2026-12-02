@@ -1,0 +1,10 @@
+{%- comment -%} One person card for the ISPN Team section. Usage: {% include ispn/person.html person=m %} {%- endcomment -%}
+{%- assign p = include.person -%}
+{%- assign words = p.name | split: ' ' -%}
+<li class="person">
+  <span class="person-avatar" aria-hidden="true">{% for w in words limit: 2 %}{{ w | slice: 0 | upcase }}{% endfor %}</span>
+  <span>
+    {%- if p.url %}<a class="person-name" href="{{ p.url }}">{{ p.name | escape }}</a>{% else %}<span class="person-name">{{ p.name | escape }}</span>{% endif -%}
+    {%- if p.note %}<span class="person-note">{{ p.note | escape }}</span>{% endif -%}
+  </span>
+</li>
