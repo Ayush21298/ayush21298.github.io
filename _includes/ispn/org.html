@@ -1,0 +1,21 @@
+{%- comment -%}
+  One organisation in the ISPN Team section (board member or partner).
+  Usage: {% include ispn/org.html org=o %}
+  The mark shows the logo, an icon, or the acronym. The acronym is repeated as
+  text next to a logo, and for screen readers otherwise, unless `plain` is set
+  (for names that have no real acronym).
+{%- endcomment -%}
+{%- assign o = include.org -%}
+<li class="org">
+  <span class="org-mark" aria-hidden="true">
+    {%- if o.logo %}<img src="{{ o.logo }}" alt="" loading="lazy" decoding="async">
+    {%- elsif o.icon %}{% include ispn/icon.html name=o.icon %}
+    {%- else %}{{ o.short | escape }}{% endif -%}
+  </span>
+  <span class="org-body">
+    {%- if o.url %}<a class="person-name" href="{{ o.url }}">{{ o.name | escape }}</a>{% else %}<span class="person-name">{{ o.name | escape }}</span>{% endif -%}
+    {%- if o.short and o.plain != true %}{% if o.logo %}<span class="org-short">{{ o.short | escape }}</span>{% else %}<span class="sr-only"> ({{ o.short | escape }})</span>{% endif %}{% endif -%}
+    {%- if o.email %}<a class="org-email" href="mailto:{{ o.email }}">{{ o.email | escape }}</a>{% endif -%}
+    {%- if o.tag %}<span class="pill pill-amber">{{ o.tag | escape }}</span>{% endif -%}
+  </span>
+</li>
