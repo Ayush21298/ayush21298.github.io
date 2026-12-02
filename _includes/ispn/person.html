@@ -1,10 +1,27 @@
-{%- comment -%} One person card for the ISPN Team section. Usage: {% include ispn/person.html person=m %} {%- endcomment -%}
+{%- comment -%}
+  One person in the ISPN Team section.
+  Usage: {% include ispn/person.html person=p %}                 compact row
+         {% include ispn/person.html person=p variant="card" %}  card with links
+{%- endcomment -%}
 {%- assign p = include.person -%}
 {%- assign words = p.name | split: ' ' -%}
-<li class="person">
-  <span class="person-avatar" aria-hidden="true">{% for w in words limit: 2 %}{{ w | slice: 0 | upcase }}{% endfor %}</span>
-  <span>
-    {%- if p.url %}<a class="person-name" href="{{ p.url }}">{{ p.name | escape }}</a>{% else %}<span class="person-name">{{ p.name | escape }}</span>{% endif -%}
-    {%- if p.note %}<span class="person-note">{{ p.note | escape }}</span>{% endif -%}
+{%- capture avatar -%}
+<span class="avatar" aria-hidden="true">{% if p.photo %}<img src="{{ p.photo }}" alt="" width="96" height="96" loading="lazy" decoding="async">{% else %}{% for w in words limit: 2 %}{{ w | slice: 0 | upcase }}{% endfor %}{% endif %}</span>
+{%- endcapture -%}
+{%- if include.variant == 'card' %}
+<li class="founder">
+  {{ avatar }}
+  <span class="person-name">{{ p.name | escape }}</span>
+  {%- if p.url or p.email %}
+  <span class="person-links">
+    {%- if p.url %}<a href="{{ p.url }}">{% include ispn/icon.html name="globe" %}Website<span class="sr-only"> of {{ p.name | escape }}</span></a>{% endif -%}
+    {%- if p.email %}<a href="mailto:{{ p.email }}">{% include ispn/icon.html name="mail" %}Email<span class="sr-only"> {{ p.name | escape }}</span></a>{% endif -%}
   </span>
+  {%- endif %}
 </li>
+{%- else %}
+<li class="person">
+  {{ avatar }}
+  <span class="person-name">{{ p.name | escape }}</span>
+</li>
+{%- endif -%}
