@@ -6,6 +6,15 @@ description: >-
   connecting Indian students, job seekers and field experts in Korea with
   universities, employers and Indian industry.
 styles: [landing]
+# People shown in the Team section. Add one entry per person:
+#   - name: Full Name        (required)
+#     note: Short descriptor (optional, e.g. an area of work; no office titles)
+#     url: https://...       (optional link on the name)
+admins: []
+core_team:
+  - name: Ayush Patel
+    note: Platform design & development
+    url: https://ayushpatel.com/
 ---
 <section class="hero">
   <div class="container hero-grid">
@@ -386,6 +395,69 @@ styles: [landing]
         <p>Walk through the admin panel and each role-based partner view.</p>
         <span class="action-go">Open the portal preview {% include ispn/icon.html name="arrow-right" %}</span>
       </a>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="team">
+  <div class="container">
+    <div class="section-head center reveal">
+      <p class="eyebrow">Team</p>
+      <h2>The people behind ISPN</h2>
+      <p>The admins and core team who run the network and build the platform.</p>
+    </div>
+    <div class="people-groups">
+      <section class="people-group is-admin reveal" aria-labelledby="admin-title">
+        <h3 id="admin-title"><span>{% include ispn/icon.html name="shield" %}</span>Admin</h3>
+        <p>Oversee the network, verify profiles and approve partner access.</p>
+        <ul class="people">
+          {%- for m in page.admins %}
+          {% include ispn/person.html person=m %}
+          {%- else %}
+          <li class="person person-tba">
+            <span class="person-avatar">{% include ispn/icon.html name="users" %}</span>
+            <span><span class="person-name">To be announced</span><span class="person-note">Admins will be listed here.</span></span>
+          </li>
+          {%- endfor %}
+        </ul>
+      </section>
+      <section class="people-group reveal" aria-labelledby="core-title">
+        <h3 id="core-title"><span>{% include ispn/icon.html name="users" %}</span>Core Team</h3>
+        <p>Build the platform, onboard members and work with partners.</p>
+        <ul class="people">
+          {%- for m in page.core_team %}
+          {% include ispn/person.html person=m %}
+          {%- else %}
+          <li class="person person-tba">
+            <span class="person-avatar">{% include ispn/icon.html name="users" %}</span>
+            <span><span class="person-name">To be announced</span><span class="person-note">Core team members will be listed here.</span></span>
+          </li>
+          {%- endfor %}
+        </ul>
+      </section>
+    </div>
+
+    <div class="contact reveal" id="contact">
+      <div class="contact-copy">
+        <p class="eyebrow">Contact</p>
+        <h3>Get in touch with ISPN</h3>
+        <p>Questions about the network, partner access or the platform itself are all welcome.</p>
+        <a class="btn btn-primary" href="mailto:contact@ayushpatel.com?subject=ISPN%20enquiry">{% include ispn/icon.html name="mail" %} Email us</a>
+      </div>
+      <ul class="contact-list">
+        <li>
+          <span>{% include ispn/icon.html name="mail" %}</span>
+          <div><h4>General enquiries</h4><p><a href="mailto:contact@ayushpatel.com?subject=ISPN%20enquiry">contact@ayushpatel.com</a></p></div>
+        </li>
+        <li>
+          <span>{% include ispn/icon.html name="briefcase" %}</span>
+          <div><h4>Partner access</h4><p>Employers, headhunters, professors and companies in India: <a href="mailto:contact@ayushpatel.com?subject=ISPN%20partner%20access">request portal access</a>.</p></div>
+        </li>
+        <li>
+          <span>{% include ispn/icon.html name="user-check" %}</span>
+          <div><h4>Students &amp; professionals</h4><p>Add your profile to the network: <a href="/ispn/join/">join ISPN</a>.</p></div>
+        </li>
+      </ul>
     </div>
   </div>
 </section>
