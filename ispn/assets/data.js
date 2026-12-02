@@ -107,16 +107,17 @@
   ];
 
   /* ---------- Stakeholder roles (governance matrix) ----------
-     ISPN Admin is the only role with control. Partner is a read-only overview
-     role; tier 0 marks it as outside the numbered tiers. */
+     ISPN Admin is the only role with control. Partner is the Embassy's
+     overview role; tier 0 marks it as outside the numbered tiers, so it
+     shows its own badge instead of a tier number. */
   var ROLES = [
     { id: 'admin', tier: 1, icon: 'shield', label: 'ISPN Admin', many: 'ISPN admins',
       dbs: ['study', 'fresher', 'experienced', 'network'],
       data: 'All 4 databases', scope: 'Unrestricted global view', control: 'Full master admin' },
-    { id: 'partner', tier: 0, icon: 'flag', label: 'Partner', many: 'Partners',
+    { id: 'partner', tier: 0, icon: 'flag', label: 'Partner', many: 'Partners', badge: 'Embassy',
       dbs: ['study', 'fresher', 'experienced', 'network'],
       defaults: ['cs', 'ee', 'me', 'chem', 'bio', 'energy', 'biz', 'design', 'hum'],
-      data: 'All 4 databases', scope: 'All majors & fields', control: 'Read-only overview' },
+      data: 'All 4 databases', scope: 'All majors & fields', control: 'Overview access' },
     { id: 'employer', tier: 2, icon: 'briefcase', label: 'Employer', many: 'Employers',
       dbs: ['fresher', 'experienced'], defaults: ['cs', 'ee'],
       data: 'Fresher & Experienced Seekers', scope: 'By major & job interests', control: 'Scoped read access' },
