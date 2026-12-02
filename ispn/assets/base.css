@@ -184,10 +184,10 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .nav-toggle .when-open, .nav-toggle[aria-expanded="true"] .when-closed { display: none; }
 .nav-toggle[aria-expanded="true"] .when-open { display: block; }
 
-@media (max-width: 1040px) {
+@media (max-width: 1240px) {
   .brand-sub { display: none; }
 }
-@media (max-width: 900px) {
+@media (max-width: 1140px) {
   :root { --header-h: 64px; }
   .brand-sub { display: block; }
   .nav-toggle { display: inline-flex; }
