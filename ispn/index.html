@@ -46,6 +46,8 @@ partner_orgs:
     short: KIK
   - name: Bengali Association in Korea
     short: BAK
+# Set to true to show the Team section (founders, admin, board, partners).
+show_team: false
 ---
 <section class="hero">
   <div class="container hero-grid">
@@ -432,6 +434,7 @@ partner_orgs:
 
 <section class="section" id="team">
   <div class="container">
+    {%- if page.show_team %}
     <div class="section-head center reveal">
       <p class="eyebrow">Team</p>
       <h2>The people and organisations behind ISPN</h2>
@@ -476,6 +479,7 @@ partner_orgs:
         </ul>
       </section>
     </div>
+    {%- endif %}
 
     <div class="contact reveal" id="contact">
       <div class="contact-copy">
