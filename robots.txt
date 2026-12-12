@@ -4,3 +4,4 @@ Allow: /
 Sitemap: https://ayushpatel.com/sitemap.xml
 Sitemap: https://ayushpatel.com/ispn/sitemap.xml
 Sitemap: https://ayushpatel.com/india-day-seoul-2026/sitemap.xml
+Sitemap: https://ayushpatel.com/isrk/sitemap.xml
