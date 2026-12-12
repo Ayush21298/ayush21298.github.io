@@ -1,14 +1,13 @@
 Copyright (c) 2017-2026 Ayush Patel. All rights reserved.
 
-This repository contains the source of ayushpatel.com, including the ISPN
-(Indian Students & Professional Network) portal published under /ispn/.
+This repository contains the source of ayushpatel.com.
 
 All code, design, text, images and other content in this repository are the
 property of Ayush Patel. No part of it may be copied, modified, merged,
 published, distributed, sublicensed, sold or otherwise used, in whole or in
 part, without the prior written permission of the copyright owner.
 
-Third-party components included in this repository (for example
-css/bootstrap.min.css) remain under their own licences.
+Third-party components included in this repository remain under their own
+licences.
 
 Permission requests: contact@ayushpatel.com
