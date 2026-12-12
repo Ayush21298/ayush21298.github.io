@@ -36,4 +36,19 @@ See [BLOGGING.md](BLOGGING.md) — add one Markdown file to `_posts/` and push.
 | `_layouts/`, `_includes/` | Templates, head/SEO, nav, footer, icons |
 | `styles/site.css` | The whole design system |
 | `scripts/site.js` | Theme toggle, mobile nav, scroll effects |
-| `india-day-seoul-2026/` | Standalone event page |
+
+## Sites kept in their own repositories
+
+These are published on the same domain by GitHub Pages (a repository named
+`<name>` with Pages enabled is served at `ayushpatel.com/<name>/`), so their
+URLs are unchanged, but their source no longer lives here:
+
+| URL | Repository |
+| --- | --- |
+| `ayushpatel.com/ispn/` | `Ayush21298/ispn` |
+| `ayushpatel.com/india-day-seoul-2026/` | `Ayush21298/india-day-seoul-2026` |
+
+`robots.txt` in this repository lists each of their sitemaps, because crawlers
+only read the `robots.txt` at the domain root. A repository name takes over
+that path on the domain, so avoid enabling Pages on a repository whose name
+matches a path used here (for example `iitaak`, `blog` or `images`).
